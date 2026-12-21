@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jobs</title>
+<script src="react-vendor.js"></script>
+<script src="dc-lite.js"></script>
+<link rel="stylesheet" href="ds.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0f1b2d}a{color:#0b4ea2}a:hover{color:#082a5a}</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div class="app">
+<nav class="side">
+<div class="brand"><span class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="#d8352a" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.5 4.5c2 0 3.7 1.1 5.5 3.2 1.8-2.1 3.5-3.2 5.5-3.2 3.7 0 5.6 3.9 4.1 7.3C19.5 16.4 12 21 12 21z"/></svg></span>AEDS</div>
+<a class="nv" href="Main.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Dashboard</a>
+<a class="nv" href="R-Client.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13M9 21v-6h6v6"/></svg>Customers</a>
+<a class="nv" href="Sites.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Sites</a>
+<a class="nv" href="Contacts.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Contacts</a>
+<a class="nv" href="R-AED.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-9-10.5C2.600 7 5 4.500 8 4.500c1.800 0 3.200 1 4 2.500.8-1.500 2.200-2.500 4-2.500 3 0 5.400 2.500 5 6C20 16 12 21 12 21z"/></svg>Assets</a>
+<a class="nv" href="Compliance.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Compliance<span class="bd">12,908</span></a>
+<a class="nv on" href="R-Jobs.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 4V2.5h6V4M8 10h8M8 14h8M8 18h5"/></svg>Jobs</a>
+<a class="nv" href="Reports.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Reports</a>
+<template data-sc="if" value="{{isAdmin}}" hint-placeholder-val="{{ true }}"><div class="gl">Admin</div>
+<a class="nv" href="Audit.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Audit Log</a>
+<a class="nv" href="R-People.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5.5 2.2 5.5 5.8"/></svg>People</a>
+<a class="nv" href="Models.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>Asset Settings</a>
+</template>
+<div class="who"><span class="av">{{who.i}}</span><div>{{who.n}}<small>{{who.r}}</small></div></div>
+</nav><main class="main">
+<div class="top">
+<label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input aria-label="Search" placeholder="Search customers, sites, jobs, serial numbers"></label>
+<div style="display:flex;gap:12px;align-items:center"><span class="role">Role: {{who.r}}</span><a class="so" href="Login.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20H6a2 2 0 01-2-2V6a2 2 0 012-2h3M16 17l5-5-5-5M21 12H9"/></svg>Sign Out</a></div>
+</div>
+<div class="ph"><div><div class="h1">Jobs</div><div class="sub">Created by hand, or each night for AEDs coming due (one job per site, not per AED). No scheduling or routes.</div></div>
+<div class="acts"><button class="btn" onClick="{{oNew}}">New Job</button></div></div>
+<div class="tb"><div class="rsw"><template data-sc="for" list="{{tabs}}" as="t" hint-placeholder-count="6"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></template></div><span class="cs" style="margin-left:auto">Statuses proposed to AEDS: 5 instead of 8, pending confirmation</span></div>
+<div class="tw"><table class="tbl"><thead><tr><th>Job</th><th>Site and Customer</th><th>Type</th><th>Due</th><th>Technician</th><th>Status</th><th>Result</th><th>Created By</th><th>Assigned By</th><th>Completed By</th></tr></thead><tbody>
+<template data-sc="for" list="{{rows}}" as="r" hint-placeholder-count="7"><tr><td style="white-space:nowrap"><button class="btnl" onClick="{{r.open}}">{{r.no}}</button></td><td><span class="cm">{{r.site}}</span><div class="cs">{{r.client}}</div></td><td>{{r.type}}</td><td style="white-space:nowrap">{{r.due}}</td><td>{{r.tech}}</td><td><span class="{{r.tc}}">{{r.status}}</span></td><td><span class="{{r.rc}}">{{r.result}}</span></td><td>{{r.cb}}</td><td>{{r.ab}}</td><td>{{r.doneBy}}</td></tr></template>
+</tbody></table></div>
+<p class="hint" style="margin-top:10px">Open = not yet assigned. Closed = AEDS has confirmed a completed job. The result is recorded when the technician completes the job; Failed inspection and Further action needed alert AEDS. Technicians are emailed when a job is assigned to them.</p>
+
+<template data-sc="if" value="{{dNew}}" hint-placeholder-val="{{ false }}"><div class="ovl"><div class="dlg mdl" style="width:540px;padding:0"><div class="mh">New Job<button class="xb" onClick="{{close}}" aria-label="Close">×</button></div><div class="mb">
+<div class="f"><label for="n1">Site</label><select id="n1" class="fi"><option>Sample Car Park · Sample Property Group</option><option>Sample Shopping Centre · Sample Property Group</option><option>Sample Library · Sample Council</option></select></div>
+<div class="fg" style="grid-template-columns:1fr 1fr"><div class="f"><label for="n2">Job type</label><select id="n2" class="fi"><option>Replace battery</option><option>Routine inspection</option><option>Replace pads</option><option>Follow-up</option></select></div><div class="f"><label for="n3">Due date</label><input id="n3" class="fi" type="date" value="2027-01-08"></div></div>
+<div class="f"><label>AEDs in this job</label><div class="card" style="padding:6px 12px"><div class="li" style="display:flex;justify-content:space-between;padding:6px 0"><span>Level P1 · Lift lobby · AEDS-007701</span><span class="tag bd2">Battery expired</span></div><div class="li" style="display:flex;justify-content:space-between;padding:6px 0"><span>Level P3 · Stairwell B · AEDS-007702</span><span class="tag ok">OK</span></div><div class="li" style="display:flex;justify-content:space-between;padding:6px 0"><span>Ground · Pay station · AEDS-007703</span><span class="tag ok">OK</span></div></div><span class="hint">All AEDs on the site are included by default.</span></div>
+<div class="f"><label for="n4">Technician</label><select id="n4" class="fi"><option>Leave open (not assigned)</option><option>Sample Electrician (assigned to this site)</option></select><span class="hint">Only technicians assigned to this site are listed. They get an email when assigned.</span></div>
+<div class="f"><label for="n5">Notes for the technician</label><textarea id="n5" class="fi" rows="2" placeholder="Optional"></textarea></div>
+</div><div class="mf"><button class="btn sec" onClick="{{close}}">Cancel</button><button class="btn" onClick="{{saveNew}}">Create Job</button></div></div></div></template>
+
+<template data-sc="if" value="{{dJob}}" hint-placeholder-val="{{ false }}"><div class="ovl"><div class="dlg mdl" style="width:600px;padding:0"><div class="mh">{{j.no}} · {{j.type}}<button class="xb" onClick="{{close}}" aria-label="Close">×</button></div><div class="mb">
+<div style="display:flex;gap:8px;align-items:center"><span class="{{j.tc}}">{{j.status}}</span><span class="cs">{{j.site}} · {{j.client}} · Due {{j.due}}</span></div>
+<dl class="kv2"><dt>Technician</dt><dd>{{j.tech}}</dd><dt>Created by</dt><dd>{{j.cb}}</dd><dt>Assigned by</dt><dd>{{j.ab}}</dd><dt>Email</dt><dd>{{j.mail}}</dd><dt>Completed by</dt><dd>{{j.done}}</dd><dt>Result</dt><dd>{{j.result}}</dd></dl>
+<div class="f"><label for="ja">Assign or reassign technician</label><select id="ja" class="fi"><option>Sample Technician (AEDS)</option><option>Sample Electrician (client contractor)</option></select></div>
+<template data-sc="if" value="{{j.canClose}}" hint-placeholder-val="{{ false }}"><div class="banner" style="margin:0">The technician completed this job. Check the result and photos, then close it.</div></template>
+</div><div class="mf"><button class="btn sec" onClick="{{close}}">Cancel</button><template data-sc="if" value="{{j.canClose}}" hint-placeholder-val="{{ false }}"><button class="btn sec" onClick="{{closeJob}}">Close Job</button></template><button class="btn" onClick="{{reassign}}">Save Assignment</button></div></div></div></template>
+
+<template data-sc="if" value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="toast">{{toast}}<button class="btnl" style="color:#9cc2ff" onClick="{{hideToast}}">Dismiss</button></div></template>
+
+</main>
+<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>View as</span><span class="rsw"><template data-sc="for" list="{{views}}" as="v" hint-placeholder-count="2"><button class="{{v.cls}}" onClick="{{v.pick}}">{{v.label}}</button></template></span><span class="sep"></span><a href="R-Roles.dc.html">Switch role</a></div>
+</div>
+</template>
+<div id="dc-root"></div>
+<a class="dc-back" href="index.html" title="All screens">All screens</a>
+<style>.dc-back{position:fixed;right:14px;bottom:14px;z-index:999;background:#0f1b2d;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:8px;text-decoration:none;opacity:.85}.dc-back:hover{opacity:1}
+#dc-root:has(> .pr),#dc-root:has(> .tpage){display:flex;justify-content:center;align-items:flex-start;padding:24px 0;min-height:100vh;box-sizing:border-box;background:#dfe5ee}</style>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 940}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { view: (() => { try { return new URLSearchParams(location.search).get('view') || localStorage.getItem('aeds_desk_view') || 'admin'; } catch (e) { return 'admin'; } })(), f: 'All', dlg: '', sel: 0, added: false, closed: false, toast: '' }; }
+renderVals() {
+const st = this.state;
+const adm = this.state.view !== 'office';
+const views = [['admin', 'Admin'], ['office', 'Office Staff']].map(([k, l]) => ({ label: l, cls: (this.state.view || 'admin') === k ? 'on' : '', pick: () => { try { localStorage.setItem('aeds_desk_view', k); } catch (e) {} this.setState({ view: k }); } }));
+const who = adm ? { i: 'PA', n: 'Paul', r: 'Administrator' } : { i: 'OS', n: 'Office Staff', r: 'Office staff' };
+const SC = { Open: 'tag nt', Assigned: 'tag in', 'In progress': 'tag wn', Completed: 'tag ok', Closed: 'tag nt' };
+const RC = { Pass: 'tag ok', 'Failed inspection': 'tag bd2', 'Further action needed': 'tag wn', '-': '' };
+let data = [
+{ no: 'J-1042', site: 'Sample Shopping Centre', client: 'Sample Property Group', type: 'Routine inspection', due: '21/12/2026', tech: 'Sample Technician', status: 'In progress', result: '-', cb: 'Nightly rule', ab: 'Sample Manager B', done: '-' },
+{ no: 'J-1047', site: 'Sample Sports Club', client: 'Sample Club Inc', type: 'Replace battery', due: '23/12/2026', tech: 'Sample Technician', status: 'Assigned', result: '-', cb: 'Office Staff', ab: 'Office Staff', done: '-' },
+{ no: 'J-1049', site: 'Sample Office Tower', client: 'Sample Property Group', type: 'Routine inspection', due: '06/01/2027', tech: 'Sample Electrician', status: 'Assigned', result: '-', cb: 'Nightly rule', ab: 'Sample Manager A', done: '-' },
+{ no: 'J-1050', site: 'Sample Library', client: 'Sample Council', type: 'Routine inspection', due: '30/01/2027', tech: 'Not assigned', status: 'Open', result: '-', cb: 'Nightly rule', ab: '-', done: '-' },
+{ no: 'J-1038', site: 'Sample Medical Centre', client: 'Sample Health', type: 'Replace pads', due: '15/12/2026', tech: 'Paul', status: st.closed ? 'Closed' : 'Completed', result: 'Further action needed', cb: 'Paul', ab: 'Paul', done: 'Paul, 15/12/2026' },
+{ no: 'J-1036', site: 'Sample Gym', client: 'Sample Fitness', type: 'Routine inspection', due: '12/12/2026', tech: 'Sample Technician 2', status: 'Completed', result: 'Failed inspection', cb: 'Nightly rule', ab: 'Office Staff', done: 'Sample Technician 2, 12/12/2026' },
+{ no: 'J-1031', site: 'Sample School', client: 'Sample Education', type: 'Routine inspection', due: '10/12/2026', tech: 'Sample Technician', status: 'Closed', result: 'Pass', cb: 'Office Staff', ab: 'Office Staff', done: 'Sample Technician, 09/12/2026' }];
+if (st.added) data.unshift({ no: 'J-1052', site: 'Sample Car Park', client: 'Sample Property Group', type: 'Replace battery', due: '08/01/2027', tech: 'Not assigned', status: 'Open', result: '-', cb: who.n, ab: '-', done: '-' });
+const ST = ['All', 'Open', 'Assigned', 'In progress', 'Completed', 'Closed'];
+const tabs = ST.map((l) => ({ label: l + ' (' + (l === 'All' ? data.length : data.filter((r) => r.status === l).length) + ')', cls: st.f === l ? 'on' : '', pick: () => this.setState({ f: l }) }));
+const full = data.map((r, i) => Object.assign({}, r, { doneBy: r.done === '-' ? '-' : r.done.split(',')[0], tc: SC[r.status], rc: RC[r.result], canClose: r.status === 'Completed', mail: r.tech === 'Not assigned' ? 'Sent when a technician is assigned' : 'Assignment email sent to ' + r.tech, open: () => this.setState({ dlg: 'job', sel: i }) }));
+const rows = full.filter((r) => st.f === 'All' || r.status === st.f);
+const j = full[st.sel] || full[0];
+const close = () => this.setState({ dlg: '' });
+return { isAdmin: adm, views, who, tabs, rows, j, close,
+dNew: st.dlg === 'new', oNew: () => this.setState({ dlg: 'new' }), saveNew: () => this.setState({ dlg: '', added: true, f: 'All', toast: 'Job J-1052 created as Open.' }),
+dJob: st.dlg === 'job', reassign: () => this.setState({ dlg: '', toast: 'Assignment saved. The technician has been emailed.' }),
+closeJob: () => this.setState({ dlg: '', closed: j.no === 'J-1038' ? true : st.closed, toast: j.no + ' closed.' }),
+hasToast: !!st.toast, toast: st.toast, hideToast: () => this.setState({ toast: '' }) };
+}
+}
+</script>
+</body>
+</html>

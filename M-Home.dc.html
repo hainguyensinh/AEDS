@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Technician home</title>
+<script src="react-vendor.js"></script>
+<script src="dc-lite.js"></script>
+<link rel="stylesheet" href="ds.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0f1b2d}a{color:#0b4ea2}a:hover{color:#082a5a}</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div class="pr">
+<div class="prh"><span class="tt">Home</span><a class="so dk" href="M-Login.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20H6a2 2 0 01-2-2V6a2 2 0 012-2h3M16 17l5-5-5-5M21 12H9"/></svg>Sign Out</a></div>
+<div class="prb">
+
+<a class="mbtn big" href="M-Scan.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10"/></svg>Scan AED</a>
+<div class="mst"><a href="M-Jobs.dc.html"><b>3</b><span>Open jobs</span></a><div class="s"><b>4</b><span>Assigned sites</span></div></div>
+<div class="mh2">Today</div>
+<a class="mc" href="M-Job.dc.html" style="color:inherit;text-decoration:none;display:block"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><div class="cm">J-1042 · Sample Shopping Centre</div><div class="cs" style="font-size:13px;margin-top:3px">Routine inspection · 3 AEDs · Due today</div><div class="cs" style="font-size:13px">12 Sample St, Parramatta</div></div><span class="tag in">Assigned</span></div></a>
+<div class="mh2">Coming Due on My Sites <a href="M-Jobs.dc.html">All</a></div>
+<div class="mc" style="padding:2px 14px">
+<a class="mrow" href="M-AED.dc.html"><div><div class="t1">Sample Office Tower · Level 8</div><div class="t2">Adult pads expire 14/01/2027</div></div><span class="tag wn">Due soon</span></a>
+<div class="mrow"><div><div class="t1">Sample Sports Club · Front desk</div><div class="t2">Battery expired 02/12/2026</div></div><span class="tag bd2">Expired</span></div>
+<div class="mrow"><div><div class="t1">Sample Library · Ground floor</div><div class="t2">Inspection due 30/01/2027</div></div><span class="tag wn">Due soon</span></div>
+</div>
+<div class="rule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>You only see sites AEDS or the client has assigned to you. Everything else shows as not found.</span></div>
+
+</div>
+<nav class="prn" aria-label="Main"><a class="on" href="M-Home.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Home</a><a class="" href="M-Jobs.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 4V2.5h6V4M8 10h8M8 14h8M8 18h5"/></svg>My Jobs</a><a class="" href="M-Scan.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10"/></svg>Scan</a></nav>
+<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>Technician · Sample Technician</span><span class="sep"></span><a href="R-Roles.dc.html">Switch role</a></div>
+</div>
+</template>
+<div id="dc-root"></div>
+<a class="dc-back" href="index.html" title="All screens">All screens</a>
+<style>.dc-back{position:fixed;right:14px;bottom:14px;z-index:999;background:#0f1b2d;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:8px;text-decoration:none;opacity:.85}.dc-back:hover{opacity:1}
+#dc-root:has(> .pr),#dc-root:has(> .tpage){display:flex;justify-content:center;align-items:flex-start;padding:24px 0;min-height:100vh;box-sizing:border-box;background:#dfe5ee}</style>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

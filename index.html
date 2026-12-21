@@ -17,43 +17,81 @@ a:hover{border-color:var(--p7);background:var(--p0)} .t{font-weight:600;font-siz
 </style>
 </head>
 <body>
+
 <main>
 <h1>AEDS Stage 1 UI v2</h1>
-<p class="lead">Interactive UI screens. Open a screen, then use its buttons, tabs and menus. "All screens" at the bottom right returns here.</p>
-<section><h2>Staff app (desktop) <small>20</small></h2><ul><li><a href="Login.dc.html"><span class="t">A0 Staff sign-in</span><span class="s">1280×800</span></a></li>
-<li><a href="Main.dc.html"><span class="t">A1 Dashboard</span><span class="s">1280×940</span></a></li>
-<li><a href="Customers.dc.html"><span class="t">A2 Customers</span><span class="s">1280×940</span></a></li>
-<li><a href="Customer-New.dc.html"><span class="t">A2b New customer</span><span class="s">1280×1000</span></a></li>
-<li><a href="Customer.dc.html"><span class="t">A3 Customer detail</span><span class="s">1280×940</span></a></li>
-<li><a href="Sites.dc.html"><span class="t">A4 Sites</span><span class="s">1280×940</span></a></li>
-<li><a href="Site-New.dc.html"><span class="t">A4b New site</span><span class="s">1280×1000</span></a></li>
-<li><a href="Site.dc.html"><span class="t">A5 Site detail</span><span class="s">1280×940</span></a></li>
-<li><a href="Contacts.dc.html"><span class="t">A6 Contacts</span><span class="s">1280×940</span></a></li>
-<li><a href="Contact-New.dc.html"><span class="t">A6b New contact</span><span class="s">1280×1000</span></a></li>
-<li><a href="Contact.dc.html"><span class="t">A7 Contact detail</span><span class="s">1280×940</span></a></li>
-<li><a href="Assets.dc.html"><span class="t">A8 Assets</span><span class="s">1280×940</span></a></li>
-<li><a href="Asset-New.dc.html"><span class="t">A8b New asset</span><span class="s">1280×1000</span></a></li>
-<li><a href="Asset.dc.html"><span class="t">A9 Asset detail</span><span class="s">1280×940</span></a></li>
-<li><a href="Compliance.dc.html"><span class="t">A10 Compliance (due list)</span><span class="s">1280×1100</span></a></li>
-<li><a href="Reports.dc.html"><span class="t">A13 Reports</span><span class="s">1280×940</span></a></li>
-<li><a href="Audit.dc.html"><span class="t">A14 Audit log</span><span class="s">1280×940</span></a></li>
-<li><a href="Models.dc.html"><span class="t">A15 Asset settings</span><span class="s">1280×1060</span></a></li>
-<li><a href="People.dc.html"><span class="t">A15b People (users and roles)</span><span class="s">1280×1000</span></a></li>
-<li><a href="Visit.dc.html"><span class="t">A16 Service visit</span><span class="s">1280×940</span></a></li></ul></section><section><h2>Technician (tablet) <small>9</small></h2><ul><li><a href="T-Signin.dc.html"><span class="t">T1 Sign-in</span><span class="s">1024×768</span></a></li>
-<li><a href="T-Today.dc.html"><span class="t">T2 Find site or AED</span><span class="s">1024×768</span></a></li>
-<li><a href="T-Asset.dc.html"><span class="t">T3 Asset</span><span class="s">1024×768</span></a></li>
-<li><a href="T-Parts.dc.html"><span class="t">T4 Visit: parts</span><span class="s">1024×768</span></a></li>
-<li><a href="T-Checklist.dc.html"><span class="t">T5 Visit: test readings</span><span class="s">1024×768</span></a></li>
-<li><a href="T-Photos.dc.html"><span class="t">T6 Visit: photos</span><span class="s">1024×768</span></a></li>
-<li><a href="T-Summary.dc.html"><span class="t">T7 Visit: summary</span><span class="s">1024×768</span></a></li>
-<li><a href="T-Add.dc.html"><span class="t">T8 Add an AED</span><span class="s">1024×768</span></a></li>
-<li><a href="T-Remove.dc.html"><span class="t">T9 Remove or replace</span><span class="s">1024×768</span></a></li></ul></section><section><h2>Customer portal <small>7</small></h2><ul><li><a href="P-Login.dc.html"><span class="t">P1 Sign-in</span><span class="s">1280×800</span></a></li>
-<li><a href="P-Forgot.dc.html"><span class="t">P1b Forgot password</span><span class="s">1280×800</span></a></li>
-<li><a href="P-Accept.dc.html"><span class="t">P2 Accept invite</span><span class="s">1280×800</span></a></li>
-<li><a href="P-Assets.dc.html"><span class="t">P3 My assets</span><span class="s">1280×800</span></a></li>
-<li><a href="P-Asset.dc.html"><span class="t">P4 Asset</span><span class="s">1280×900</span></a></li>
-<li><a href="P-Reports.dc.html"><span class="t">P5 Reports</span><span class="s">1280×800</span></a></li>
-<li><a href="P-Users.dc.html"><span class="t">P6 Account</span><span class="s">1280×800</span></a></li></ul></section>
+<p class="lead">Interactive UI screens. Open a screen, then use its buttons, tabs and menus. "All screens" at the bottom right returns here. Round 2 starts at <a href="R-Roles.dc.html" style="display:inline;padding:0;border:0;background:none;color:#0b4ea2">Sign In As</a>.</p>
+
+<section><h2>Staff app (desktop) <small>20</small></h2><ul>
+<li><a href="Main.dc.html"><span class="t">Dashboard</span><span class="s">A1</span></a></li>
+<li><a href="Login.dc.html"><span class="t">Staff sign-in</span><span class="s">A0</span></a></li>
+<li><a href="Customers.dc.html"><span class="t">Customers</span><span class="s">A2</span></a></li>
+<li><a href="Customer.dc.html"><span class="t">Customer detail</span><span class="s">A3</span></a></li>
+<li><a href="Sites.dc.html"><span class="t">Sites</span><span class="s">A4</span></a></li>
+<li><a href="Site.dc.html"><span class="t">Site detail</span><span class="s">A5</span></a></li>
+<li><a href="Contacts.dc.html"><span class="t">Contacts</span><span class="s">A6</span></a></li>
+<li><a href="Contact.dc.html"><span class="t">Contact detail</span><span class="s">A7</span></a></li>
+<li><a href="Assets.dc.html"><span class="t">Assets</span><span class="s">A8</span></a></li>
+<li><a href="Asset.dc.html"><span class="t">Asset detail</span><span class="s">A9</span></a></li>
+<li><a href="Compliance.dc.html"><span class="t">Compliance (due list)</span><span class="s">A10</span></a></li>
+<li><a href="Customer-New.dc.html"><span class="t">New customer</span><span class="s">A2b</span></a></li>
+<li><a href="Reports.dc.html"><span class="t">Reports</span><span class="s">A13</span></a></li>
+<li><a href="Audit.dc.html"><span class="t">Audit log</span><span class="s">A14</span></a></li>
+<li><a href="Models.dc.html"><span class="t">Asset settings</span><span class="s">A15</span></a></li>
+<li><a href="Visit.dc.html"><span class="t">Service visit</span><span class="s">A16</span></a></li>
+<li><a href="Site-New.dc.html"><span class="t">New site</span><span class="s">A4b</span></a></li>
+<li><a href="Contact-New.dc.html"><span class="t">New contact</span><span class="s">A6b</span></a></li>
+<li><a href="Asset-New.dc.html"><span class="t">New asset</span><span class="s">A8b</span></a></li>
+<li><a href="People.dc.html"><span class="t">People (users and roles)</span><span class="s">A15b</span></a></li>
+</ul></section>
+<section><h2>Technician tablet (Round 1) <small>9</small></h2><ul>
+<li><a href="T-Signin.dc.html"><span class="t">Sign-in</span><span class="s">T1</span></a></li>
+<li><a href="T-Today.dc.html"><span class="t">Find site or AED</span><span class="s">T2</span></a></li>
+<li><a href="T-Asset.dc.html"><span class="t">Asset</span><span class="s">T3</span></a></li>
+<li><a href="T-Parts.dc.html"><span class="t">Visit: parts</span><span class="s">T4</span></a></li>
+<li><a href="T-Checklist.dc.html"><span class="t">Visit: test readings</span><span class="s">T5</span></a></li>
+<li><a href="T-Photos.dc.html"><span class="t">Visit: photos</span><span class="s">T6</span></a></li>
+<li><a href="T-Summary.dc.html"><span class="t">Visit: summary</span><span class="s">T7</span></a></li>
+<li><a href="T-Add.dc.html"><span class="t">Add an AED</span><span class="s">T8</span></a></li>
+<li><a href="T-Remove.dc.html"><span class="t">Remove or replace</span><span class="s">T9</span></a></li>
+</ul></section>
+<section><h2>Customer portal (Round 1) <small>7</small></h2><ul>
+<li><a href="P-Login.dc.html"><span class="t">Sign-in</span><span class="s">P1</span></a></li>
+<li><a href="P-Forgot.dc.html"><span class="t">Forgot password</span><span class="s">P1b</span></a></li>
+<li><a href="P-Accept.dc.html"><span class="t">Accept invite</span><span class="s">P2</span></a></li>
+<li><a href="P-Assets.dc.html"><span class="t">My assets</span><span class="s">P3</span></a></li>
+<li><a href="P-Asset.dc.html"><span class="t">Asset</span><span class="s">P4</span></a></li>
+<li><a href="P-Reports.dc.html"><span class="t">Reports</span><span class="s">P5</span></a></li>
+<li><a href="P-Users.dc.html"><span class="t">Account</span><span class="s">P6</span></a></li>
+</ul></section>
+<section><h2>Round 2: technician phone <small>12</small></h2><ul>
+<li><a href="M-Home.dc.html"><span class="t">Home</span><span class="s">M1</span></a></li>
+<li><a href="M-Jobs.dc.html"><span class="t">My jobs</span><span class="s">M2</span></a></li>
+<li><a href="M-Job.dc.html"><span class="t">Job detail</span><span class="s">M3</span></a></li>
+<li><a href="M-Scan.dc.html"><span class="t">Scan</span><span class="s">M4</span></a></li>
+<li><a href="M-AED.dc.html"><span class="t">AED record</span><span class="s">M5</span></a></li>
+<li><a href="M-Inspect.dc.html"><span class="t">Quick inspection</span><span class="s">M6</span></a></li>
+<li><a href="M-Parts.dc.html"><span class="t">Pads and battery</span><span class="s">M7</span></a></li>
+<li><a href="M-Photos.dc.html"><span class="t">Photos</span><span class="s">M8</span></a></li>
+<li><a href="M-Result.dc.html"><span class="t">Result and complete</span><span class="s">M9</span></a></li>
+<li><a href="M-Login.dc.html"><span class="t">Sign in</span><span class="s">M0</span></a></li>
+<li><a href="M-AddAED.dc.html"><span class="t">Add AED at site</span><span class="s">M10</span></a></li>
+<li><a href="M-NotFound.dc.html"><span class="t">Not found (outside assigned sites)</span><span class="s">M11</span></a></li>
+</ul></section>
+<section><h2>Round 2: admin and office staff <small>5</small></h2><ul>
+<li><a href="R-Roles.dc.html"><span class="t">Sign in as (role switcher)</span><span class="s">R0</span></a></li>
+<li><a href="R-Client.dc.html"><span class="t">Client detail: portal access, managers, sites, assignments</span><span class="s">R1</span></a></li>
+<li><a href="R-Jobs.dc.html"><span class="t">Jobs</span><span class="s">R2</span></a></li>
+<li><a href="R-AED.dc.html"><span class="t">AED detail (Round 2 fields)</span><span class="s">R3</span></a></li>
+<li><a href="R-People.dc.html"><span class="t">People: 5 roles</span><span class="s">R4</span></a></li>
+</ul></section>
+<section><h2>Round 2: client manager portal <small>5</small></h2><ul>
+<li><a href="CM-Login.dc.html"><span class="t">Portal sign-in (portal off)</span><span class="s">C0</span></a></li>
+<li><a href="CM-Home.dc.html"><span class="t">Manager home</span><span class="s">C1</span></a></li>
+<li><a href="CM-Jobs.dc.html"><span class="t">Jobs on my sites</span><span class="s">C2</span></a></li>
+<li><a href="CM-Sites.dc.html"><span class="t">My sites</span><span class="s">C3</span></a></li>
+<li><a href="CM-Reports.dc.html"><span class="t">Certificates and reports</span><span class="s">C4</span></a></li>
+</ul></section>
 </main>
 </body>
 </html>

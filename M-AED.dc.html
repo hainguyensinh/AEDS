@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AED record</title>
+<script src="react-vendor.js"></script>
+<script src="dc-lite.js"></script>
+<link rel="stylesheet" href="ds.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0f1b2d}a{color:#0b4ea2}a:hover{color:#082a5a}</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div class="pr">
+<div class="prh"><a class="bk" href="M-Job.dc.html" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a><span class="tt">AED Record</span></div>
+<div class="prb">
+
+<div class="mc" style="display:flex;flex-direction:column;gap:2px">
+<span class="cm" style="font-size:17px">ZOLL AED Plus</span>
+<span class="cs" style="font-size:13px">AED ID AEDS-004512 · Serial 1743P274</span>
+<span class="cs" style="font-size:13px">Sample Shopping Centre · Job J-1042</span>
+</div>
+<div class="mc"><div class="mh2" style="margin-bottom:8px">Location</div><dl class="kv2" style="grid-template-columns:90px 1fr;font-size:14px"><dt>Building</dt><dd>Building A</dd><dt>Level</dt><dd>Level 1</dd><dt>Area</dt><dd>Food court, next to the lifts</dd></dl></div>
+<div class="mst"><div class="s"><span>Adult pads</span><b style="font-size:17px;margin-top:2px">14/03/2027</b><span class="tag ok" style="margin-top:4px">OK</span></div><div class="s"><span>Battery</span><b style="font-size:17px;margin-top:2px">02/01/2027</b><span class="tag wn" style="margin-top:4px">Due soon</span></div></div>
+<div class="mc"><div class="mh2" style="margin-bottom:8px">Cabinet</div><div class="cs" style="font-size:14px;color:var(--ink);margin-bottom:8px">Alarmed cabinet, 100 Series</div>
+<div class="lock" style="font-size:14px">Cabinet code <b style="margin-left:auto;letter-spacing:.2em">{{code}}</b></div>
+<template data-sc="if" value="{{canSee}}" hint-placeholder-val="{{ true }}"><button class="mbtn sec" style="min-height:44px;margin-top:8px;font-size:14px" onClick="{{rev}}">{{revLabel}}</button></template>
+<p class="mnote" style="margin-top:6px">{{codeNote}}</p></div>
+<a class="mbtn" href="M-Inspect.dc.html">Inspect AED</a>
+<div class="mh2">History</div>
+<div class="mc" style="padding:2px 14px">
+<div class="mrow"><div><div class="t1">Inspection passed</div><div class="t2">18/06/2026 · Sample Technician <span class="src">Job J-0988</span></div></div></div>
+<div class="mrow"><div><div class="t1">Battery fitted, expires 02/01/2027</div><div class="t2">18/06/2026 · old battery kept in history <span class="src">Job J-0988</span></div></div></div>
+<div class="mrow"><div><div class="t1">Pads replaced</div><div class="t2">14/03/2025 · Office Staff <span class="src">Manual entry</span></div></div></div>
+<div class="mrow"><div><div class="t1">Installed</div><div class="t2">02/03/2023 <span class="src">Migrated from Simpro</span></div></div></div>
+</div>
+
+</div>
+<nav class="prn" aria-label="Main"><a class="" href="M-Home.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Home</a><a class="" href="M-Jobs.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 4V2.5h6V4M8 10h8M8 14h8M8 18h5"/></svg>My Jobs</a><a class="on" href="M-Scan.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10"/></svg>Scan</a></nav>
+<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span class="rsw"><template data-sc="for" list="{{who}}" as="v" hint-placeholder-count="2"><button class="{{v.cls}}" onClick="{{v.pick}}">{{v.label}}</button></template></span><span class="sep"></span><a href="R-Roles.dc.html">Switch role</a></div>
+</div>
+</template>
+<div id="dc-root"></div>
+<a class="dc-back" href="index.html" title="All screens">All screens</a>
+<style>.dc-back{position:fixed;right:14px;bottom:14px;z-index:999;background:#0f1b2d;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:8px;text-decoration:none;opacity:.85}.dc-back:hover{opacity:1}
+#dc-root:has(> .pr),#dc-root:has(> .tpage){display:flex;justify-content:center;align-items:flex-start;padding:24px 0;min-height:100vh;box-sizing:border-box;background:#dfe5ee}</style>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { r: false, w: 'aeds' }; }
+renderVals() {
+const s = this.state, el = s.w === 'el';
+const who = [['aeds', 'AEDS technician'], ['el', 'Client electrician']].map(([k, l]) => ({ label: l, cls: s.w === k ? 'on' : '', pick: () => this.setState({ w: k, r: false }) }));
+return { who, canSee: !el, code: el ? 'Hidden' : s.r ? '4821' : '••••', revLabel: s.r ? 'Hide Code' : 'Reveal Code (Logged)', rev: () => this.setState({ r: !s.r }),
+codeNote: el ? 'Hidden for client electricians until AEDS decides whether they may see cabinet codes (pending decision).' : 'Shown only to technicians assigned to this site. Each reveal is logged. Office staff and client managers never see it.' };
+}
+}
+</script>
+</body>
+</html>

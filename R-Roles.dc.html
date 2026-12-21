@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sign in as</title>
+<script src="react-vendor.js"></script>
+<script src="dc-lite.js"></script>
+<link rel="stylesheet" href="ds.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0f1b2d}a{color:#0b4ea2}a:hover{color:#082a5a}</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div style="min-height:max(900px,100vh);background:var(--bg);padding:40px 48px;box-sizing:border-box">
+<div style="max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;align-items:center;gap:12px"><span class="mark" style="background:var(--p8)"><svg width="18" height="18" viewBox="0 0 24 24" fill="#d8352a" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.5 4.5c2 0 3.7 1.1 5.5 3.2 1.8-2.1 3.5-3.2 5.5-3.2 3.7 0 5.6 3.9 4.1 7.3C19.5 16.4 12 21 12 21z"/></svg></span><b style="font-size:18px">AEDS</b><span class="tag in" style="margin-left:6px">Round 2 prototype</span></div>
+<div><h1 class="h1" style="font-size:30px;margin:0 0 6px">Sign In As</h1><p class="sub" style="font-size:15px;margin:0;max-width:760px">Prototype only, not part of the app. Pick a role to see the app the way that person sees it. On every screen, the dark DEV bar at the bottom brings you back here; Sign Out works as in the real app and goes to that role’s sign-in page. All data is sample data.</p></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+<a class="rcard" href="R-Client.dc.html" onClick="{{asAdmin}}"><div style="display:flex;justify-content:space-between;align-items:center"><span class="cm" style="font-size:17px">Admin</span><span class="tag in">Paul</span></div><span class="cs" style="font-size:13px">Sees everything</span><ul><li>Users, roles, customers and portal access switch</li><li>Assigns technicians and jobs, reads the audit log</li><li>Can also use the technician phone flow at any site</li></ul><span class="btnl">Open as Admin</span><span class="cs">Also: <span style="color:var(--p7)">R3 AED detail, R4 People</span> from the menu</span></a>
+<a class="rcard" href="R-Jobs.dc.html" onClick="{{asOffice}}"><div style="display:flex;justify-content:space-between;align-items:center"><span class="cm" style="font-size:17px">Office Staff</span><span class="tag nt">1 AEDS office account</span></div><span class="cs" style="font-size:13px">Every customer, site and AED</span><ul><li>Daily records, jobs, assigning technicians</li><li>No user management</li><li>Cannot read cabinet codes</li></ul><span class="btnl">Open as Office Staff</span><span class="cs">Same screens as Admin, without the Admin menu (Audit Log, People, Asset Settings) and without cabinet codes</span></a>
+<a class="rcard" href="M-Login.dc.html"><div style="display:flex;justify-content:space-between;align-items:center"><span class="cm" style="font-size:17px">Technician</span><span class="tag nt">Phone</span></div><span class="cs" style="font-size:13px">Only assigned sites, their AEDs and jobs</span><ul><li>AEDS technicians and client electricians share this role</li><li>Inspect AEDs, replace pads and batteries, photos</li><li>Complete jobs, add an AED found on site</li></ul><span class="btnl">Open Phone App</span></a>
+<a class="rcard" href="CM-Home.dc.html" onClick="{{asAcct}}"><div style="display:flex;justify-content:space-between;align-items:center"><span class="cm" style="font-size:17px">Client Account Manager</span><span class="tag nt">Portal</span></div><span class="cs" style="font-size:13px">Every site of their client, no AEDS internal notes</span><ul><li>Assign technicians to sites, allocate jobs</li><li>Download certificates and reports</li><li>Example: property owner, maintenance contractor</li></ul><span class="btnl">Open Portal as Account Manager</span></a>
+<a class="rcard" href="CM-Home.dc.html" onClick="{{asSite}}"><div style="display:flex;justify-content:space-between;align-items:center"><span class="cm" style="font-size:17px">Client Site Manager</span><span class="tag nt">Portal</span></div><span class="cs" style="font-size:13px">Only the sites assigned to them</span><ul><li>Same actions as the account manager</li><li>Limited to their own sites</li><li>Example: shopping centre manager</li></ul><span class="btnl">Open Portal as Site Manager</span></a>
+</div>
+<div class="card"><div class="ch">Business Rules and Where to See Them</div><div class="tw"><table class="tbl"><thead><tr><th>Rule</th><th>Screens</th></tr></thead><tbody>
+<tr><td>Technicians see only assigned sites. Search, direct links, reports and exports outside them show “not found”.</td><td><a href="M-Scan.dc.html">M4</a>, <a href="M-NotFound.dc.html">M11</a>, <a href="M-Home.dc.html">M1</a></td></tr>
+<tr><td>A site can have several technicians; a technician can work for several clients; assignments can be temporary with an end date; history is always kept.</td><td><a href="R-Client.dc.html">R1</a> Sites and Assignment History, <a href="R-People.dc.html">R4</a></td></tr>
+<tr><td>Job statuses Open, Assigned, In progress, Completed, Closed. Results Pass, Failed inspection, Further action needed. Pending AEDS confirmation.</td><td><a href="R-Jobs.dc.html">R2</a>, <a href="M-Job.dc.html">M3</a>, <a href="M-Result.dc.html">M9</a></td></tr>
+<tr><td>Jobs are created by hand or each night for AEDs coming due (one job per site). Each has a number and due date, and records who created, assigned and completed it. The technician is emailed when assigned.</td><td><a href="R-Jobs.dc.html">R2</a>, <a href="M-Job.dc.html">M3</a></td></tr>
+<tr><td>Jobs stay simple: no calendar, no routes, no time slots.</td><td><a href="R-Jobs.dc.html">R2</a>, <a href="M-Jobs.dc.html">M2</a></td></tr>
+<tr><td>Replacing pads or battery sets the new expiry from the part life; the old part stays in history.</td><td><a href="M-Parts.dc.html">M7</a>, <a href="R-AED.dc.html">R3</a></td></tr>
+<tr><td>Every test result shows its source: manual entry, job, or import (later).</td><td><a href="M-AED.dc.html">M5</a>, <a href="R-AED.dc.html">R3</a></td></tr>
+<tr><td>Maintenance responsibility AEDS, Client or Shared: default on the client, override per site.</td><td><a href="R-Client.dc.html">R1</a>, <a href="CM-Sites.dc.html">C3</a></td></tr>
+<tr><td>Portal off: the client's managers cannot sign in; sites, AEDs, jobs and AEDS servicing carry on. Logged. Billing is outside the app (Xero).</td><td><a href="R-Client.dc.html">R1</a>, <a href="CM-Login.dc.html">C0</a></td></tr>
+<tr><td>Several AEDs at one address are told apart by building, level and area; floors with different owners can be separate sites at the same address.</td><td><a href="R-Client.dc.html">R1</a> Sites, <a href="R-AED.dc.html">R3</a>, <a href="M-Job.dc.html">M3</a></td></tr>
+<tr><td>Cabinet codes: only technicians assigned to the site (and Admin). Not office staff or client managers. Client electricians: pending AEDS decision.</td><td><a href="M-AED.dc.html">M5</a>, <a href="R-AED.dc.html">R3</a></td></tr>
+<tr><td>No offline mode: the app needs mobile data. If the connection drops, the form keeps the data and offers Retry.</td><td><a href="M-Result.dc.html">M9</a>, <a href="M-Login.dc.html">M0</a></td></tr>
+</tbody></table></div></div>
+</div></div>
+</template>
+<div id="dc-root"></div>
+<a class="dc-back" href="index.html" title="All screens">All screens</a>
+<style>.dc-back{position:fixed;right:14px;bottom:14px;z-index:999;background:#0f1b2d;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:8px;text-decoration:none;opacity:.85}.dc-back:hover{opacity:1}
+#dc-root:has(> .pr),#dc-root:has(> .tpage){display:flex;justify-content:center;align-items:flex-start;padding:24px 0;min-height:100vh;box-sizing:border-box;background:#dfe5ee}</style>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 900}}'>
+class Component extends DCLogic {
+renderVals() {
+const set = (k, v) => () => { try { localStorage.setItem(k, v); } catch (e) {} };
+return { asAdmin: set('aeds_desk_view', 'admin'), asOffice: set('aeds_desk_view', 'office'), asAcct: set('aeds_cm_role', 'acct'), asSite: set('aeds_cm_role', 'site'), noop: () => {} };
+}
+}
+</script>
+</body>
+</html>

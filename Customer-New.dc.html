@@ -9,11 +9,9 @@
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>body{margin:0;font-family:Inter,system-ui,sans-serif}.ib{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border:1px solid #d5dbe5;border-radius:8px;background:#fff;color:#0b4a8f;cursor:pointer}.ib:hover{background:#eef4fb}.ib.dg{color:#b42318}.ib.dg:hover{background:#fef3f2;border-color:#f3b8b2}</style>
-
 </head>
 <body>
 <template id="dc-tpl">
-
 <div class="app">
 <nav class="side">
 <div class="brand"><span class="mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="#d8352a" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.5 4.5c2 0 3.7 1.1 5.5 3.2 1.8-2.1 3.5-3.2 5.5-3.2 3.7 0 5.600 3.900 4.100 7.300C19.500 16.400 12 21 12 21z"/></svg></span>AEDS</div>
@@ -84,8 +82,10 @@
 </div>
 </template>
 <div id="dc-root"></div>
+<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>Prototype</span><span class="sep"></span><a href="R-Roles.dc.html">Switch role</a></div>
 <a class="dc-back" href="index.html" title="All screens">All screens</a>
-<style>.dc-back{position:fixed;right:14px;bottom:14px;z-index:999;background:#0f1b2d;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:8px;text-decoration:none;opacity:.85}.dc-back:hover{opacity:1}</style>
+<style>.dc-back{position:fixed;right:14px;bottom:14px;z-index:999;background:#0f1b2d;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:8px;text-decoration:none;opacity:.85}.dc-back:hover{opacity:1}
+#dc-root:has(> .pr),#dc-root:has(> .tpage){display:flex;justify-content:center;align-items:flex-start;padding:24px 0;min-height:100vh;box-sizing:border-box;background:#dfe5ee}</style>
 
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
 class Component extends DCLogic {

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job detail</title>
+<script src="react-vendor.js"></script>
+<script src="dc-lite.js"></script>
+<link rel="stylesheet" href="ds.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0f1b2d}a{color:#0b4ea2}a:hover{color:#082a5a}</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div class="pr">
+<div class="prh"><a class="bk" href="M-Jobs.dc.html" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a><span class="tt">Job J-1042</span></div>
+<div class="prb">
+
+<div class="mc" style="display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><span class="cm" style="font-size:17px">Routine inspection</span><span class="{{stc}}">{{status}}</span></div>
+<span class="cs" style="font-size:13px">Sample Shopping Centre · 12 Sample St, Parramatta</span>
+<dl class="kv2" style="grid-template-columns:104px 1fr;font-size:13px;margin:8px 0 0"><dt>Due</dt><dd>21/12/2026</dd><dt>Created by</dt><dd>Nightly rule (AEDs coming due, one job per site)</dd><dt>Assigned by</dt><dd>Sample Manager B (site manager)</dd><dt>Site access</dt><dd>Check in at centre management, Level 1</dd></dl>
+</div>
+<template data-sc="if" value="{{notStarted}}" hint-placeholder-val="{{ true }}"><button class="mbtn" onClick="{{start}}">Start Job</button></template>
+<div class="mh2">AEDs in This Job <span style="text-transform:none;letter-spacing:0;font-weight:600">{{doneCount}} of {{total}} done</span></div>
+<div class="mc" style="padding:2px 14px">
+<template data-sc="for" list="{{aeds}}" as="a" hint-placeholder-count="3"><a class="mrow" href="M-AED.dc.html"><div><div class="t1">{{a.loc}}</div><div class="t2">{{a.model}}</div></div><span class="{{a.tc}}">{{a.st}}</span></a></template>
+</div>
+<template data-sc="if" value="{{open}}" hint-placeholder-val="{{ true }}">
+<a class="mbtn" href="M-Scan.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10"/></svg>Scan Next AED</a>
+<button class="mbtn sec" onClick="{{complete}}" disabled="{{cant}}" style="{{cStyle}}">Complete Job</button>
+<p class="mnote" style="margin-top:-6px">{{cNote}}</p>
+<a class="mrow" href="M-AddAED.dc.html" style="border:0;padding:4px 0"><span class="cs" style="font-size:13px">Found an AED that is not on this list?</span><span class="btnl">Add AED at Site</span></a>
+</template>
+<template data-sc="if" value="{{isDone}}" hint-placeholder-val="{{ false }}"><div class="mc" style="background:var(--okb);border-color:#bfe3d1"><div class="cm">Job completed</div><div class="cs" style="font-size:13px;margin-top:4px">Completed by Sample Technician, 21/12/2026. AEDS checks the results and closes the job.</div></div><a class="mbtn sec" href="M-Jobs.dc.html">Back to My Jobs</a></template>
+<template data-sc="if" value="{{sheet}}" hint-placeholder-val="{{ false }}"><div class="sht"><div><div class="th" style="font-size:20px">Complete Job J-1042?</div><p class="cs" style="font-size:14px;margin:0">All 3 AEDs have a result: 2 Pass, 1 Further action needed. AEDS is alerted about the follow-up.</p><button class="mbtn" onClick="{{confirm}}">Complete Job</button><button class="mbtn sec" onClick="{{cancel}}">Cancel</button></div></div></template>
+
+</div>
+<nav class="prn" aria-label="Main"><a class="" href="M-Home.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Home</a><a class="on" href="M-Jobs.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 4V2.5h6V4M8 10h8M8 14h8M8 18h5"/></svg>My Jobs</a><a class="" href="M-Scan.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10"/></svg>Scan</a></nav>
+<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><button class="dvb" onClick="{{fill}}">{{fillLabel}}</button><span class="sep"></span><a href="R-Roles.dc.html">Switch role</a></div>
+</div>
+</template>
+<div id="dc-root"></div>
+<a class="dc-back" href="index.html" title="All screens">All screens</a>
+<style>.dc-back{position:fixed;right:14px;bottom:14px;z-index:999;background:#0f1b2d;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:8px;text-decoration:none;opacity:.85}.dc-back:hover{opacity:1}
+#dc-root:has(> .pr),#dc-root:has(> .tpage){display:flex;justify-content:center;align-items:flex-start;padding:24px 0;min-height:100vh;box-sizing:border-box;background:#dfe5ee}</style>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { started: false, all: false, sheet: false, done: false }; }
+renderVals() {
+const s = this.state;
+const A = [['Building A · Level 1 · Food court', 'ZOLL AED Plus · AEDS-004512', 'Further action'], ['Building A · Level 2 · Cinema foyer', 'Philips HeartStart FRx · AEDS-004513', 'Pass'], ['Building B · Ground · Car park lift', 'ZOLL AED Plus · AEDS-004514', 'Pass']];
+const aeds = A.map(([loc, model, r], i) => { const d = s.all || i === 1; return { loc, model, st: d ? 'Done · ' + r : 'To do', tc: d ? (r === 'Pass' ? 'tag ok' : 'tag wn') : 'tag nt' }; });
+const n = aeds.filter((x) => x.st !== 'To do').length;
+const status = s.done ? 'Completed' : (s.started || s.all) ? 'In progress' : 'Assigned';
+return { aeds, total: 3, doneCount: n, status, stc: s.done ? 'tag ok' : status === 'Assigned' ? 'tag in' : 'tag wn',
+notStarted: !s.started && !s.all && !s.done, start: () => this.setState({ started: true }),
+open: !s.done, isDone: s.done, cant: n < 3, cStyle: n < 3 ? 'opacity:.55;cursor:not-allowed' : '',
+cNote: n < 3 ? 'Complete Job unlocks when every AED in the job has a result.' : 'Every AED has a result. You can complete the job.',
+complete: () => { if (n === 3) this.setState({ sheet: true }); }, sheet: s.sheet, cancel: () => this.setState({ sheet: false }), confirm: () => this.setState({ sheet: false, done: true }),
+fill: () => this.setState({ all: !s.all, done: false }), fillLabel: s.all ? 'Reset results' : 'Fill all results' };
+}
+}
+</script>
+</body>
+</html>

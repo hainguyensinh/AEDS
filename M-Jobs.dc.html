@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>My jobs</title>
+<script src="react-vendor.js"></script>
+<script src="dc-lite.js"></script>
+<link rel="stylesheet" href="ds.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0f1b2d}a{color:#0b4ea2}a:hover{color:#082a5a}</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div class="pr">
+<div class="prh"><span class="tt">My Jobs</span></div>
+<div class="prb">
+
+<div class="rsw" role="tablist" style="align-self:flex-start"><template data-sc="for" list="{{tabs}}" as="t" hint-placeholder-count="2"><button class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></template></div>
+<template data-sc="for" list="{{rows}}" as="r" hint-placeholder-count="3">
+<a class="mc" href="{{r.href}}" style="color:inherit;text-decoration:none;display:flex;flex-direction:column;gap:3px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><span class="cm">{{r.no}} · {{r.site}}</span><span class="{{r.tc}}">{{r.status}}</span></div>
+<span class="cs" style="font-size:13px">{{r.type}} · {{r.aeds}}</span>
+<span class="cs" style="font-size:13px">Due {{r.due}} · Assigned by {{r.by}}</span>
+</a>
+</template>
+<p class="mnote">You get an email each time a job is assigned to you. Jobs have no schedule or route; work them in any order before the due date.</p>
+
+</div>
+<nav class="prn" aria-label="Main"><a class="" href="M-Home.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Home</a><a class="on" href="M-Jobs.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 4V2.5h6V4M8 10h8M8 14h8M8 18h5"/></svg>My Jobs</a><a class="" href="M-Scan.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10"/></svg>Scan</a></nav>
+<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>Technician · Sample Technician</span><span class="sep"></span><a href="R-Roles.dc.html">Switch role</a></div>
+</div>
+</template>
+<div id="dc-root"></div>
+<a class="dc-back" href="index.html" title="All screens">All screens</a>
+<style>.dc-back{position:fixed;right:14px;bottom:14px;z-index:999;background:#0f1b2d;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:8px;text-decoration:none;opacity:.85}.dc-back:hover{opacity:1}
+#dc-root:has(> .pr),#dc-root:has(> .tpage){display:flex;justify-content:center;align-items:flex-start;padding:24px 0;min-height:100vh;box-sizing:border-box;background:#dfe5ee}</style>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { t: 'open' }; }
+renderVals() {
+const s = this.state;
+const open = [
+{ no: 'J-1042', site: 'Sample Shopping Centre', type: 'Routine inspection', aeds: '3 AEDs', due: 'today', by: 'Sample Manager B', status: 'Assigned', tc: 'tag in', href: 'M-Job.dc.html' },
+{ no: 'J-1047', site: 'Sample Sports Club', type: 'Replace battery', aeds: '1 AED', due: '23/12/2026', by: 'Office Staff', status: 'Assigned', tc: 'tag in', href: 'M-Job.dc.html' },
+{ no: 'J-1051', site: 'Sample Office Tower', type: 'Replace pads', aeds: '2 AEDs', due: '08/01/2027', by: 'Nightly rule', status: 'In progress', tc: 'tag wn', href: 'M-Job.dc.html' }];
+const done = [
+{ no: 'J-1031', site: 'Sample School', type: 'Routine inspection', aeds: '2 AEDs', due: '10/12/2026', by: 'Office Staff', status: 'Closed', tc: 'tag nt', href: 'M-Job.dc.html' },
+{ no: 'J-1038', site: 'Sample Medical Centre', type: 'Replace pads', aeds: '1 AED', due: '15/12/2026', by: 'Paul', status: 'Completed', tc: 'tag ok', href: 'M-Job.dc.html' }];
+const tabs = [['open', 'Open (3)'], ['done', 'Completed (2)']].map(([k, l]) => ({ label: l, cls: s.t === k ? 'on' : '', pick: () => this.setState({ t: k }) }));
+return { tabs, rows: s.t === 'open' ? open : done };
+}
+}
+</script>
+</body>
+</html>

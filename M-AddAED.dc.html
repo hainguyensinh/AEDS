@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add AED at site</title>
+<script src="react-vendor.js"></script>
+<script src="dc-lite.js"></script>
+<link rel="stylesheet" href="ds.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0f1b2d}a{color:#0b4ea2}a:hover{color:#082a5a}</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div class="pr">
+<div class="prh"><a class="bk" href="M-Job.dc.html" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a><span class="tt">Add AED at Site</span></div>
+<div class="prb">
+
+<template data-sc="if" value="{{editing}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p class="cs" style="font-size:14px;margin:0">For an AED you found at Sample Shopping Centre that is not in the register. It is added to this site and to job J-1042.</p>
+<div class="f" style="margin:0"><label for="a1" style="font-size:14px">Model</label><select id="a1" class="tin"><option>ZOLL AED Plus</option><option>Philips HeartStart FRx</option><option>Cardiac Science G5</option><option>Other</option></select></div>
+<div class="f" style="margin:0"><label for="a2" style="font-size:14px">Serial number</label><input id="a2" class="tin" value="X21K00982"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="f" style="margin:0"><label for="a3" style="font-size:14px">Building</label><input id="a3" class="tin" value="Building B"></div><div class="f" style="margin:0"><label for="a4" style="font-size:14px">Level</label><input id="a4" class="tin" value="Level 1"></div></div>
+<div class="f" style="margin:0"><label for="a5" style="font-size:14px">Area</label><input id="a5" class="tin" value="Gym reception"></div>
+<div class="f" style="margin:0"><label for="a6" style="font-size:14px">Cabinet</label><select id="a6" class="tin"><option>No cabinet</option><option>Alarmed cabinet</option><option>Non-alarmed cabinet</option></select></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div class="f" style="margin:0"><label for="a7" style="font-size:14px">Pads expire</label><input id="a7" class="tin" type="date" value="2027-08-01"></div><div class="f" style="margin:0"><label for="a8" style="font-size:14px">Battery expires</label><input id="a8" class="tin" type="date" value="2029-05-01"></div></div>
+<button class="mbtn sec" onClick="{{photo}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>{{photoLabel}}</button>
+<button class="mbtn" onClick="{{save}}">Add AED</button>
+</div></template>
+<template data-sc="if" value="{{saved}}" hint-placeholder-val="{{ false }}"><div style="display:flex;flex-direction:column;gap:12px;text-align:center;padding-top:30px"><div class="th" style="font-size:22px">AED Added</div><p class="cs" style="font-size:14px;margin:0">ZOLL AED Plus X21K00982 is now on Sample Shopping Centre, Building B · Level 1 · Gym reception, and in job J-1042 as To do. AEDS gets an AED ID and label for it.</p><a class="mbtn" href="M-Inspect.dc.html">Inspect This AED Now</a><a class="mbtn sec" href="M-Job.dc.html">Back to Job J-1042</a></div></template>
+
+</div>
+<nav class="prn" aria-label="Main"><a class="" href="M-Home.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Home</a><a class="on" href="M-Jobs.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 4V2.5h6V4M8 10h8M8 14h8M8 18h5"/></svg>My Jobs</a><a class="" href="M-Scan.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10"/></svg>Scan</a></nav>
+<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>Technician · Sample Technician</span><span class="sep"></span><a href="R-Roles.dc.html">Switch role</a></div>
+</div>
+</template>
+<div id="dc-root"></div>
+<a class="dc-back" href="index.html" title="All screens">All screens</a>
+<style>.dc-back{position:fixed;right:14px;bottom:14px;z-index:999;background:#0f1b2d;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:8px;text-decoration:none;opacity:.85}.dc-back:hover{opacity:1}
+#dc-root:has(> .pr),#dc-root:has(> .tpage){display:flex;justify-content:center;align-items:flex-start;padding:24px 0;min-height:100vh;box-sizing:border-box;background:#dfe5ee}</style>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { saved: false, ph: false }; }
+renderVals() {
+const s = this.state;
+return { editing: !s.saved, saved: s.saved, save: () => this.setState({ saved: true }), photo: () => this.setState({ ph: true }), photoLabel: s.ph ? '1 photo taken' : 'Take Photo' };
+}
+}
+</script>
+</body>
+</html>

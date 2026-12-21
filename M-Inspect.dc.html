@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quick inspection</title>
+<script src="react-vendor.js"></script>
+<script src="dc-lite.js"></script>
+<link rel="stylesheet" href="ds.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0f1b2d}a{color:#0b4ea2}a:hover{color:#082a5a}</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div class="pr">
+<div class="prh"><a class="bk" href="M-AED.dc.html" aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a><span class="tt">Inspect AED · AEDS-004512</span></div>
+<div class="stp" aria-label="Step 1 of 4"><i class="on"></i><i></i><i></i><i></i></div><div class="prb">
+
+<p class="cs" style="font-size:14px;margin:0">One tap per check. Building A · Level 1 · Food court.</p>
+<div class="mc" style="padding:4px 14px">
+<template data-sc="for" list="{{checks}}" as="c" hint-placeholder-count="5">
+<div class="chk"><span style="font-size:15px">{{c.label}}</span><span class="pf"><button class="{{c.pc}}" onClick="{{c.pass}}" aria-label="Pass">Pass</button><button class="{{c.fc}}" onClick="{{c.fail}}" aria-label="Fail">Fail</button></span></div>
+</template>
+</div>
+<template data-sc="if" value="{{anyFail}}" hint-placeholder-val="{{ false }}"><div class="rule"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>A failed check means the result will be Failed inspection or Further action needed. Add a photo and a note before you finish.</span></div></template>
+<a class="mbtn sec" href="M-Parts.dc.html">Replace Pads or Battery</a>
+<a class="mbtn" href="M-Photos.dc.html">Next: Photos</a>
+<p class="mnote">Answers stay on this screen if the connection drops, so you can retry.</p>
+
+</div>
+<nav class="prn" aria-label="Main"><a class="" href="M-Home.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Home</a><a class="" href="M-Jobs.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 4V2.5h6V4M8 10h8M8 14h8M8 18h5"/></svg>My Jobs</a><a class="on" href="M-Scan.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10"/></svg>Scan</a></nav>
+<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>Technician · Sample Technician</span><span class="sep"></span><a href="R-Roles.dc.html">Switch role</a></div>
+</div>
+</template>
+<div id="dc-root"></div>
+<a class="dc-back" href="index.html" title="All screens">All screens</a>
+<style>.dc-back{position:fixed;right:14px;bottom:14px;z-index:999;background:#0f1b2d;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:8px;text-decoration:none;opacity:.85}.dc-back:hover{opacity:1}
+#dc-root:has(> .pr),#dc-root:has(> .tpage){display:flex;justify-content:center;align-items:flex-start;padding:24px 0;min-height:100vh;box-sizing:border-box;background:#dfe5ee}</style>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { v: { ready: 'p', pads: 'p', batt: '', dmg: '', cab: '' } }; }
+renderVals() {
+const v = this.state.v;
+const L = [['ready', 'Ready light OK'], ['pads', 'Pads in date and sealed'], ['batt', 'Battery in date'], ['dmg', 'No visible damage'], ['cab', 'Cabinet, alarm and signage OK']];
+const set = (k, x) => this.setState({ v: Object.assign({}, v, { [k]: x }) });
+const checks = L.map(([k, l]) => ({ label: l, pc: 'p' + (v[k] === 'p' ? ' on' : ''), fc: 'f' + (v[k] === 'f' ? ' on' : ''), pass: () => set(k, 'p'), fail: () => set(k, 'f') }));
+return { checks, anyFail: Object.values(v).includes('f') };
+}
+}
+</script>
+</body>
+</html>

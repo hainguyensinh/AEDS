@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portal sites</title>
+<script src="react-vendor.js"></script>
+<script src="dc-lite.js"></script>
+<link rel="stylesheet" href="ds.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0f1b2d}a{color:#0b4ea2}a:hover{color:#082a5a}</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div style="min-height:max(860px,100vh);background:var(--bg);position:relative">
+<div class="ptop"><div style="display:flex;align-items:center;gap:10px;font-weight:700"><span class="mark" style="width:28px;height:28px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#d8352a" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.5 4.5c2 0 3.7 1.1 5.5 3.2 1.8-2.1 3.5-3.2 5.5-3.2 3.7 0 5.6 3.9 4.1 7.3C19.5 16.4 12 21 12 21z"/></svg></span>AEDS Customer Portal<span style="font-weight:400;color:#b8d0f0">· Sample Property Group</span></div>
+<nav aria-label="Portal"><a class="" href="CM-Home.dc.html">Home</a><a class="" href="CM-Jobs.dc.html">Jobs</a><a class="on" href="CM-Sites.dc.html">My Sites</a><a class="" href="CM-Reports.dc.html">Reports</a></nav>
+<div style="display:flex;align-items:center;gap:12px;font-size:13px"><span>{{me.n}}<span style="display:block;color:#b8d0f0;font-size:12px">{{me.r}}</span></span><a class="so dk" href="CM-Login.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20H6a2 2 0 01-2-2V6a2 2 0 012-2h3M16 17l5-5-5-5M21 12H9"/></svg>Sign Out</a></div></div>
+<div class="pmain">
+<div class="ph"><div><div class="h1">My Sites</div><div class="sub">{{scope}}</div></div></div>
+<div class="tw"><table class="tbl"><thead><tr><th>Site</th><th class="r">AEDs</th><th>Maintenance</th><th>Technicians</th><th>Compliance</th><th></th></tr></thead><tbody>
+<template data-sc="for" list="{{sites}}" as="x" hint-placeholder-count="4"><tr><td class="cm">{{x.n}}</td><td class="r">{{x.aeds}}</td><td>{{x.resp}}</td><td>{{x.techL}}</td><td><span class="{{x.tc}}">{{x.comp}}</span></td><td class="r" style="white-space:nowrap"><button class="btnl" onClick="{{x.assign}}">Assign Technician</button><span style="color:var(--line);margin:0 8px">|</span><button class="btnl" onClick="{{x.cert}}">Certificate</button></td></tr></template>
+</tbody></table></div>
+<p class="hint" style="margin-top:10px">Maintenance responsibility is set by AEDS: AEDS, Client or Shared. Internal AEDS notes, SIM details and cabinet codes are never shown in the portal.</p>
+<template data-sc="if" value="{{dlg}}" hint-placeholder-val="{{ false }}"><div class="ovl"><div class="dlg mdl" style="width:480px;padding:0"><div class="mh">Assign Technician<button class="xb" onClick="{{close}}" aria-label="Close">×</button></div><div class="mb">
+<div class="f"><label for="s1">Site</label><input id="s1" class="fi" value="{{curName}}" readonly="{{ true }}"></div>
+<div class="f"><label for="s2">Technician</label><select id="s2" class="fi"><option>Sample Electrician (your contractor)</option><option>Sample Technician (AEDS)</option></select><span class="hint">From the technicians AEDS has linked to your account.</span></div>
+<div class="f"><label for="s3">End date (optional)</label><input id="s3" class="fi" type="date"><span class="hint">Use for temporary cover.</span></div>
+</div><div class="mf"><button class="btn sec" onClick="{{close}}">Cancel</button><button class="btn" onClick="{{save}}">Assign</button></div></div></div></template>
+
+</div>
+<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>View as</span><span class="rsw"><template data-sc="for" list="{{roles}}" as="r" hint-placeholder-count="2"><button class="{{r.cls}}" onClick="{{r.pick}}">{{r.label}}</button></template></span><span class="sep"></span><a href="R-Roles.dc.html">Switch role</a></div>
+<template data-sc="if" value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="toast">{{toast}}<button class="btnl" style="color:#9cc2ff" onClick="{{hideToast}}">Dismiss</button></div></template>
+</div>
+</template>
+<div id="dc-root"></div>
+<a class="dc-back" href="index.html" title="All screens">All screens</a>
+<style>.dc-back{position:fixed;right:14px;bottom:14px;z-index:999;background:#0f1b2d;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:8px;text-decoration:none;opacity:.85}.dc-back:hover{opacity:1}
+#dc-root:has(> .pr),#dc-root:has(> .tpage){display:flex;justify-content:center;align-items:flex-start;padding:24px 0;min-height:100vh;box-sizing:border-box;background:#dfe5ee}</style>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 860}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { role: (() => { try { return new URLSearchParams(location.search).get('role') || localStorage.getItem('aeds_cm_role') || 'acct'; } catch (e) { return 'acct'; } })(), dlg: false, cur: 0, done: [], toast: '' }; }
+renderVals() {
+const st = this.state, acct = st.role !== 'site';
+const roles = [['acct', 'Account Manager'], ['site', 'Site Manager']].map(([k, l]) => ({ label: l, cls: (st.role || 'acct') === k ? 'on' : '', pick: () => { try { localStorage.setItem('aeds_cm_role', k); } catch (e) {} this.setState({ role: k }); } }));
+const me = acct ? { n: 'Sample Manager A', r: 'Account manager · all 4 sites' } : { n: 'Sample Manager B', r: 'Site manager · Sample Shopping Centre' };
+const SITES = [{ n: 'Sample Shopping Centre', aeds: 3, resp: 'Shared', tech: 'Sample Technician (AEDS)', comp: '1 due soon', tc: 'tag wn' }, { n: 'Sample Office Tower', aeds: 4, resp: 'Client', tech: 'Sample Electrician', comp: 'OK', tc: 'tag ok' }, { n: 'Sample Office Tower, Level 10', aeds: 1, resp: 'AEDS', tech: 'Sample Technician (AEDS)', comp: 'OK', tc: 'tag ok' }, { n: 'Sample Car Park', aeds: 3, resp: 'Shared', tech: 'None', comp: '1 expired', tc: 'tag bd2' }];
+const mySites = acct ? SITES : SITES.slice(0, 1);
+const JOBS = [{ no: 'J-1042', site: 'Sample Shopping Centre', type: 'Routine inspection', due: '21/12/2026', tech: 'Sample Technician (AEDS)', status: 'In progress', tc: 'tag wn' }, { no: 'J-1049', site: 'Sample Office Tower', type: 'Routine inspection', due: '06/01/2027', tech: 'Sample Electrician', status: 'Assigned', tc: 'tag in' }, { no: 'J-1052', site: 'Sample Car Park', type: 'Replace battery', due: '08/01/2027', tech: '', status: 'Open', tc: 'tag nt' }, { no: 'J-1055', site: 'Sample Shopping Centre', type: 'Replace pads', due: '14/01/2027', tech: '', status: 'Open', tc: 'tag nt' }];
+const names = mySites.map((x) => x.n);
+const toastV = { hasToast: !!st.toast, toast: st.toast, hideToast: () => this.setState({ toast: '' }) };
+const sites = mySites.map((x, i) => { const d = st.done.includes(x.n); return Object.assign({}, x, { techL: d ? (x.tech === 'None' ? 'Sample Electrician' : x.tech + ', Sample Electrician') : x.tech, assign: () => this.setState({ dlg: true, cur: i }), cert: () => this.setState({ toast: 'Certificate for ' + x.n + ' downloaded (sample).' }) }); });
+const curName = (mySites[st.cur] || mySites[0]).n;
+return Object.assign({ roles, me, sites, dlg: st.dlg, curName, scope: acct ? 'Account manager: all 4 sites of Sample Property Group' : 'Site manager: Sample Shopping Centre only', close: () => this.setState({ dlg: false }), save: () => this.setState({ dlg: false, done: st.done.concat([curName]), toast: 'Sample Electrician assigned to ' + curName + '.' }) }, toastV);
+}
+}
+</script>
+</body>
+</html>

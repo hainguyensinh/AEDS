@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portal sign-in</title>
+<script src="react-vendor.js"></script>
+<script src="dc-lite.js"></script>
+<link rel="stylesheet" href="ds.css">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0f1b2d}a{color:#0b4ea2}a:hover{color:#082a5a}</style>
+</head>
+<body>
+<template id="dc-tpl">
+<div style="min-height:max(800px,100vh);background:var(--bg);display:flex;align-items:center;justify-content:center;position:relative">
+<div class="card" style="width:420px;padding:28px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:10px;font-weight:700"><span class="mark" style="background:var(--p0)"><svg width="16" height="16" viewBox="0 0 24 24" fill="#d8352a" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.5 4.5c2 0 3.7 1.1 5.5 3.2 1.8-2.1 3.5-3.2 5.5-3.2 3.7 0 5.6 3.9 4.1 7.3C19.5 16.4 12 21 12 21z"/></svg></span>AEDS Customer Portal</div>
+<div class="h1">Sign In</div>
+<div class="f" style="margin:0"><label for="e">Email</label><input id="e" class="fi" value="{{email}}"></div>
+<div class="f" style="margin:0"><label for="pw">Password</label><input id="pw" class="fi" type="password" value="samplepass"></div>
+<template data-sc="if" value="{{blocked}}" hint-placeholder-val="{{ false }}"><div class="banner" style="margin:0;background:var(--bdb);border-color:#f3c7c2;color:var(--bd)">Portal access for Sample Property Group is turned off. Please contact AEDS. Servicing of your AEDs continues as normal.</div></template>
+<template data-sc="if" value="{{canGo}}" hint-placeholder-val="{{ true }}"><a class="btn" href="CM-Home.dc.html" style="height:42px">Sign In</a></template>
+<template data-sc="if" value="{{offBtn}}" hint-placeholder-val="{{ false }}"><button class="btn" style="height:42px" onClick="{{tryIt}}">Sign In</button></template>
+<div style="text-align:right"><button class="btnl" onClick="{{oForgot}}">Forgot Password?</button></div>
+</div>
+<template data-sc="if" value="{{forgot}}" hint-placeholder-val="{{ false }}"><div class="ovl"><div class="dlg mdl" style="width:440px;padding:0"><div class="mh">Reset Your Password<button class="xb" onClick="{{close}}" aria-label="Close">×</button></div><div class="mb"><div class="f"><label for="fp1">Email</label><input id="fp1" class="fi" value="manager.a@sample.example"></div><p class="hint">We email a reset link if an account exists. The link expires in 30 minutes.</p></div><div class="mf"><button class="btn sec" onClick="{{close}}">Cancel</button><button class="btn" onClick="{{send}}">Send Reset Link</button></div></div></div></template>
+<template data-sc="if" value="{{sent}}" hint-placeholder-val="{{ false }}"><div class="toast">Reset link sent if the account exists<button class="btnl" style="color:#9cc2ff" onClick="{{hide}}">Dismiss</button></div></template>
+<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>Portal access for Sample Property Group</span><button class="tgl {{onCls}}" onClick="{{toggle}}" aria-label="Portal access on or off"></button><span>{{onLabel}}</span><span class="sep"></span><a href="R-Roles.dc.html">Switch role</a></div>
+</div>
+</template>
+<div id="dc-root"></div>
+<a class="dc-back" href="index.html" title="All screens">All screens</a>
+<style>.dc-back{position:fixed;right:14px;bottom:14px;z-index:999;background:#0f1b2d;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:8px;text-decoration:none;opacity:.85}.dc-back:hover{opacity:1}
+#dc-root:has(> .pr),#dc-root:has(> .tpage){display:flex;justify-content:center;align-items:flex-start;padding:24px 0;min-height:100vh;box-sizing:border-box;background:#dfe5ee}</style>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 800}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { on: true, tried: false, f: false, sent: false }; }
+renderVals() {
+const s = this.state;
+return { onCls: s.on ? 'on' : '', onLabel: s.on ? 'On' : 'Off', toggle: () => this.setState({ on: !s.on, tried: false }), canGo: s.on, blocked: !s.on && s.tried, email: (() => { try { return localStorage.getItem('aeds_cm_role') === 'site' ? 'manager.b@sample.example' : 'manager.a@sample.example'; } catch (e) { return 'manager.a@sample.example'; } })(), forgot: s.f, oForgot: () => this.setState({ f: true }), close: () => this.setState({ f: false }), send: () => this.setState({ f: false, sent: true }), sent: s.sent, hide: () => this.setState({ sent: false }), offBtn: !s.on, tryIt: () => this.setState({ tried: true }) };
+}
+}
+</script>
+</body>
+</html>

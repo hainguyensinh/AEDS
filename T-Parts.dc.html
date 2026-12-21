@@ -9,11 +9,9 @@
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>body{margin:0;font-family:Inter,system-ui,sans-serif}</style>
-
 </head>
 <body>
 <template id="dc-tpl">
-
 <div class="tpage">
 <div class="tbar"><a href="T-Asset.dc.html">&lt; Asset</a><span>Defibrillator 01</span><span class="steps"><span>Asset</span><span class="on">Parts</span><span>Tests</span><span>Photos</span><span>Summary</span></span></div>
 <div class="tbody">
@@ -30,8 +28,10 @@
 </div>
 </template>
 <div id="dc-root"></div>
+<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>Prototype</span><span class="sep"></span><a href="R-Roles.dc.html">Switch role</a></div>
 <a class="dc-back" href="index.html" title="All screens">All screens</a>
-<style>.dc-back{position:fixed;right:14px;bottom:14px;z-index:999;background:#0f1b2d;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:8px;text-decoration:none;opacity:.85}.dc-back:hover{opacity:1}</style>
+<style>.dc-back{position:fixed;right:14px;bottom:14px;z-index:999;background:#0f1b2d;color:#fff;font:600 12px/1 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:8px;text-decoration:none;opacity:.85}.dc-back:hover{opacity:1}
+#dc-root:has(> .pr),#dc-root:has(> .tpage){display:flex;justify-content:center;align-items:flex-start;padding:24px 0;min-height:100vh;box-sizing:border-box;background:#dfe5ee}</style>
 
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1024,"height":768}}'>
 class Component extends DCLogic {
