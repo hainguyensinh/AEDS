@@ -13,15 +13,28 @@
 <body>
 <template id="dc-tpl">
 <div style="min-height:max(860px,100vh);background:var(--bg);position:relative">
-<div class="ptop"><div style="display:flex;align-items:center;gap:10px;font-weight:700"><span class="mark" style="width:28px;height:28px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#d8352a" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.5 4.5c2 0 3.7 1.1 5.5 3.2 1.8-2.1 3.5-3.2 5.5-3.2 3.7 0 5.6 3.9 4.1 7.3C19.5 16.4 12 21 12 21z"/></svg></span>AEDS Customer Portal<span style="font-weight:400;color:#b8d0f0">· Sample Property Group</span></div>
+<div class="cptop"><div style="display:flex;align-items:center;gap:10px;font-weight:700"><span class="mark" style="width:28px;height:28px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#d8352a" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.5 4.5c2 0 3.7 1.1 5.5 3.2 1.8-2.1 3.5-3.2 5.5-3.2 3.7 0 5.6 3.9 4.1 7.3C19.5 16.4 12 21 12 21z"/></svg></span>AEDS Customer Portal<span style="font-weight:400;color:#b8d0f0">· Sample Property Group</span></div>
 <nav aria-label="Portal"><a class="" href="CM-Home.dc.html">Home</a><a class="" href="CM-Jobs.dc.html">Jobs</a><a class="on" href="CM-Sites.dc.html">My Sites</a><a class="" href="CM-Reports.dc.html">Reports</a></nav>
-<div style="display:flex;align-items:center;gap:12px;font-size:13px"><span>{{me.n}}<span style="display:block;color:#b8d0f0;font-size:12px">{{me.r}}</span></span><a class="so dk" href="CM-Login.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20H6a2 2 0 01-2-2V6a2 2 0 012-2h3M16 17l5-5-5-5M21 12H9"/></svg>Sign Out</a></div></div>
+<div style="display:flex;align-items:center;gap:12px;font-size:13px"><span>{{me.n}}<span style="display:block;color:#b8d0f0;font-size:12px">{{me.r}}</span></span><a class="sgo dk" href="CM-Login.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20H6a2 2 0 01-2-2V6a2 2 0 012-2h3M16 17l5-5-5-5M21 12H9"/></svg>Sign Out</a></div></div>
 <div class="pmain">
 <div class="ph"><div><div class="h1">My Sites</div><div class="sub">{{scope}}</div></div></div>
 <div class="tw"><table class="tbl"><thead><tr><th>Site</th><th class="r">AEDs</th><th>Maintenance</th><th>Technicians</th><th>Compliance</th><th></th></tr></thead><tbody>
-<template data-sc="for" list="{{sites}}" as="x" hint-placeholder-count="4"><tr><td class="cm">{{x.n}}</td><td class="r">{{x.aeds}}</td><td>{{x.resp}}</td><td>{{x.techL}}</td><td><span class="{{x.tc}}">{{x.comp}}</span></td><td class="r" style="white-space:nowrap"><button class="btnl" onClick="{{x.assign}}">Assign Technician</button><span style="color:var(--line);margin:0 8px">|</span><button class="btnl" onClick="{{x.cert}}">Certificate</button></td></tr></template>
+<template data-sc="for" list="{{sites}}" as="x" hint-placeholder-count="4"><tr><td><button class="btnl cm" onClick="{{x.open}}">{{x.n}}</button></td><td class="r">{{x.aeds}}</td><td>{{x.resp}}</td><td>{{x.techL}}</td><td><span class="{{x.tc}}">{{x.comp}}</span></td><td class="r" style="white-space:nowrap"><button class="btnl" onClick="{{x.open}}">View AEDs</button><span style="color:var(--line);margin:0 8px">|</span><button class="btnl" onClick="{{x.assign}}">Assign Technician</button><span style="color:var(--line);margin:0 8px">|</span><button class="btnl" onClick="{{x.cert}}">Certificate</button></td></tr></template>
 </tbody></table></div>
+<template data-sc="if" value="{{hasSel}}" hint-placeholder-val="{{ false }}"><div class="card" style="margin-top:16px"><div class="ch">AEDs at {{selName}} <button class="btnl" onClick="{{closeSel}}">Close</button></div>
+<div class="tw"><table class="tbl"><thead><tr><th>AED</th><th>Location</th><th>Pads expire</th><th>Battery expires</th><th>Compliance</th><th>Last service</th><th></th></tr></thead><tbody>
+<template data-sc="for" list="{{aeds}}" as="a" hint-placeholder-count="3"><tr><td><span class="cm">{{a.id}}</span><div class="cs">{{a.model}} · {{a.serial}}</div></td><td>{{a.loc}}</td><td>{{a.pads}}</td><td>{{a.batt}}</td><td><span class="{{a.tc}}">{{a.comp}}</span></td><td>{{a.last}}</td><td class="r"><button class="btn sec sm" onClick="{{a.view}}">View</button></td></tr></template>
+</tbody></table></div></div></template>
 <p class="hint" style="margin-top:10px">Maintenance responsibility is set by AEDS: AEDS, Client or Shared. Internal AEDS notes, SIM details and cabinet codes are never shown in the portal.</p>
+<template data-sc="if" value="{{hasAed}}" hint-placeholder-val="{{ false }}"><div class="ovl"><div class="dlg mdl" style="width:640px;padding:0"><div class="mh">{{cur.model}} · {{cur.id}}<button class="xb" onClick="{{closeAed}}" aria-label="Close">×</button></div><div class="mb">
+<div style="display:flex;gap:8px;align-items:center"><span class="{{cur.tc}}">{{cur.comp}}</span><span class="cs">{{selName}} · {{cur.loc}}</span></div>
+<dl class="kv2"><dt>Serial</dt><dd>{{cur.serial}}</dd><dt>Adult pads</dt><dd>Expire {{cur.pads}}</dd><dt>Battery</dt><dd>Expires {{cur.batt}}</dd><dt>Cabinet</dt><dd>{{cur.cab}}</dd><dt>Maintenance</dt><dd>{{selResp}}</dd></dl>
+<div class="ch" style="margin:4px 0 0">Service History</div>
+<div class="tw"><table class="tbl"><thead><tr><th>Date</th><th>Event</th><th>Result</th><th>By</th></tr></thead><tbody>
+<template data-sc="for" list="{{cur.hist}}" as="h" hint-placeholder-count="3"><tr><td>{{h.d}}</td><td>{{h.e}}</td><td><span class="{{h.tc}}">{{h.r}}</span></td><td>{{h.b}}</td></tr></template>
+</tbody></table></div>
+<p class="hint">AEDS internal notes, SIM details and cabinet codes are not shown in the portal.</p>
+</div><div class="mf"><button class="btn sec" onClick="{{closeAed}}">Close</button><button class="btn" onClick="{{dlCert}}">Download Certificate</button></div></div></div></template>
 <template data-sc="if" value="{{dlg}}" hint-placeholder-val="{{ false }}"><div class="ovl"><div class="dlg mdl" style="width:480px;padding:0"><div class="mh">Assign Technician<button class="xb" onClick="{{close}}" aria-label="Close">×</button></div><div class="mb">
 <div class="f"><label for="s1">Site</label><input id="s1" class="fi" value="{{curName}}" readonly="{{ true }}"></div>
 <div class="f"><label for="s2">Technician</label><select id="s2" class="fi"><option>Sample Electrician (your contractor)</option><option>Sample Technician (AEDS)</option></select><span class="hint">From the technicians AEDS has linked to your account.</span></div>
@@ -29,7 +42,7 @@
 </div><div class="mf"><button class="btn sec" onClick="{{close}}">Cancel</button><button class="btn" onClick="{{save}}">Assign</button></div></div></div></template>
 
 </div>
-<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>View as</span><span class="rsw"><template data-sc="for" list="{{roles}}" as="r" hint-placeholder-count="2"><button class="{{r.cls}}" onClick="{{r.pick}}">{{r.label}}</button></template></span><span class="sep"></span><a href="R-Roles.dc.html">Switch role</a></div>
+<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>View as</span><span class="rsw"><template data-sc="for" list="{{roles}}" as="r" hint-placeholder-count="2"><button class="{{r.cls}}" onClick="{{r.pick}}">{{r.label}}</button></template></span><span class="dsep"></span><a href="R-Roles.dc.html">Switch role</a></div>
 <template data-sc="if" value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="toast">{{toast}}<button class="btnl" style="color:#9cc2ff" onClick="{{hideToast}}">Dismiss</button></div></template>
 </div>
 </template>
@@ -40,7 +53,7 @@
 
 <script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 860}}'>
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { role: (() => { try { return new URLSearchParams(location.search).get('role') || localStorage.getItem('aeds_cm_role') || 'acct'; } catch (e) { return 'acct'; } })(), dlg: false, cur: 0, done: [], toast: '' }; }
+constructor(p) { super(p); this.state = { sel: -1, aed: -1, role: (() => { try { return new URLSearchParams(location.search).get('role') || localStorage.getItem('aeds_cm_role') || 'acct'; } catch (e) { return 'acct'; } })(), dlg: false, cur: 0, done: [], toast: '' }; }
 renderVals() {
 const st = this.state, acct = st.role !== 'site';
 const roles = [['acct', 'Account Manager'], ['site', 'Site Manager']].map(([k, l]) => ({ label: l, cls: (st.role || 'acct') === k ? 'on' : '', pick: () => { try { localStorage.setItem('aeds_cm_role', k); } catch (e) {} this.setState({ role: k }); } }));
@@ -50,9 +63,17 @@ const mySites = acct ? SITES : SITES.slice(0, 1);
 const JOBS = [{ no: 'J-1042', site: 'Sample Shopping Centre', type: 'Routine inspection', due: '21/12/2026', tech: 'Sample Technician (AEDS)', status: 'In progress', tc: 'tag wn' }, { no: 'J-1049', site: 'Sample Office Tower', type: 'Routine inspection', due: '06/01/2027', tech: 'Sample Electrician', status: 'Assigned', tc: 'tag in' }, { no: 'J-1052', site: 'Sample Car Park', type: 'Replace battery', due: '08/01/2027', tech: '', status: 'Open', tc: 'tag nt' }, { no: 'J-1055', site: 'Sample Shopping Centre', type: 'Replace pads', due: '14/01/2027', tech: '', status: 'Open', tc: 'tag nt' }];
 const names = mySites.map((x) => x.n);
 const toastV = { hasToast: !!st.toast, toast: st.toast, hideToast: () => this.setState({ toast: '' }) };
-const sites = mySites.map((x, i) => { const d = st.done.includes(x.n); return Object.assign({}, x, { techL: d ? (x.tech === 'None' ? 'Sample Electrician' : x.tech + ', Sample Electrician') : x.tech, assign: () => this.setState({ dlg: true, cur: i }), cert: () => this.setState({ toast: 'Certificate for ' + x.n + ' downloaded (sample).' }) }); });
+const H = (b) => [{ d: '18/06/2026', e: 'Routine inspection', r: 'Pass', tc: 'tag ok', b: b }, { d: '18/06/2026', e: 'Battery replaced', r: '', tc: '', b: b }, { d: '14/03/2025', e: 'Pads replaced', r: '', tc: '', b: 'AEDS' }];
+const A = { 'Sample Shopping Centre': [['AEDS-004512', 'ZOLL AED Plus', '1743P274', 'Building A · Level 1 · Food court', '14/03/2027', '02/01/2027', 'Due soon', 'tag wn', 'Alarmed cabinet'], ['AEDS-004513', 'Philips HeartStart FRx', 'B19K3381', 'Building A · Level 2 · Cinema foyer', '20/09/2027', '11/05/2030', 'OK', 'tag ok', 'Alarmed cabinet'], ['AEDS-004514', 'ZOLL AED Plus', '1743P311', 'Building B · Ground · Car park lift', '05/11/2027', '30/06/2029', 'OK', 'tag ok', 'No cabinet']],
+'Sample Office Tower': [['AEDS-005101', 'Cardiac Science G5', 'X20K0012', 'Level 2 · Reception', '01/08/2027', '01/05/2029', 'OK', 'tag ok', 'Non-alarmed cabinet'], ['AEDS-005102', 'Cardiac Science G5', 'X20K0013', 'Level 4 · Kitchen', '01/08/2027', '01/05/2029', 'OK', 'tag ok', 'Non-alarmed cabinet'], ['AEDS-005103', 'Cardiac Science G5', 'X20K0014', 'Level 6 · Lifts', '01/08/2027', '01/05/2029', 'OK', 'tag ok', 'Non-alarmed cabinet'], ['AEDS-005104', 'Cardiac Science G5', 'X20K0015', 'Level 8 · Kitchen', '14/01/2027', '01/05/2029', 'Due soon', 'tag wn', 'Non-alarmed cabinet']],
+'Sample Office Tower, Level 10': [['AEDS-005201', 'Philips HeartStart FRx', 'X21K0101', 'Level 10 · Reception', '10/10/2027', '10/10/2030', 'OK', 'tag ok', 'Alarmed cabinet']],
+'Sample Car Park': [['AEDS-007701', 'Cardiac Science G5', 'G5A10021', 'Level P1 · Lift lobby', '01/03/2027', '02/12/2026', 'Expired', 'tag bd2', 'Alarmed cabinet'], ['AEDS-007702', 'Cardiac Science G5', 'G5A10022', 'Level P3 · Stairwell B', '01/03/2027', '01/03/2029', 'OK', 'tag ok', 'Alarmed cabinet'], ['AEDS-007703', 'Cardiac Science G5', 'G5A10023', 'Ground · Pay station', '01/03/2027', '01/03/2029', 'OK', 'tag ok', 'No cabinet']] };
+const sel = mySites[st.sel] ? mySites[st.sel] : null;
+const aeds = sel ? A[sel.n].map((r, k) => ({ id: r[0], model: r[1], serial: r[2], loc: r[3], pads: r[4], batt: r[5], comp: r[6], tc: r[7], cab: r[8], last: '18/06/2026', hist: H(sel.tech.indexOf('Electrician') >= 0 ? 'Sample Electrician' : 'Sample Technician'), view: () => this.setState({ aed: k }) })) : [];
+const cur = aeds[st.aed] || aeds[0] || {};
+const sites = mySites.map((x, i) => { const d = st.done.includes(x.n); return Object.assign({}, x, { open: () => this.setState({ sel: i, aed: -1 }), techL: d ? (x.tech === 'None' ? 'Sample Electrician' : x.tech + ', Sample Electrician') : x.tech, assign: () => this.setState({ dlg: true, cur: i }), cert: () => this.setState({ toast: 'Certificate for ' + x.n + ' downloaded (sample).' }) }); });
 const curName = (mySites[st.cur] || mySites[0]).n;
-return Object.assign({ roles, me, sites, dlg: st.dlg, curName, scope: acct ? 'Account manager: all 4 sites of Sample Property Group' : 'Site manager: Sample Shopping Centre only', close: () => this.setState({ dlg: false }), save: () => this.setState({ dlg: false, done: st.done.concat([curName]), toast: 'Sample Electrician assigned to ' + curName + '.' }) }, toastV);
+return Object.assign({ roles, me, sites, hasSel: !!sel, selName: sel ? sel.n : '', selResp: sel ? sel.resp : '', aeds, closeSel: () => this.setState({ sel: -1, aed: -1 }), hasAed: !!sel && st.aed >= 0, cur, closeAed: () => this.setState({ aed: -1 }), dlCert: () => this.setState({ toast: 'Certificate for ' + cur.id + ' downloaded (sample).' }), dlg: st.dlg, curName, scope: acct ? 'Account manager: all 4 sites of Sample Property Group' : 'Site manager: Sample Shopping Centre only', close: () => this.setState({ dlg: false }), save: () => this.setState({ dlg: false, done: st.done.concat([curName]), toast: 'Sample Electrician assigned to ' + curName + '.' }) }, toastV);
 }
 }
 </script>

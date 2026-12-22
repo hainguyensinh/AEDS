@@ -13,9 +13,9 @@
 <body>
 <template id="dc-tpl">
 <div style="min-height:max(860px,100vh);background:var(--bg);position:relative">
-<div class="ptop"><div style="display:flex;align-items:center;gap:10px;font-weight:700"><span class="mark" style="width:28px;height:28px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#d8352a" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.5 4.5c2 0 3.7 1.1 5.5 3.2 1.8-2.1 3.5-3.2 5.5-3.2 3.7 0 5.6 3.9 4.1 7.3C19.5 16.4 12 21 12 21z"/></svg></span>AEDS Customer Portal<span style="font-weight:400;color:#b8d0f0">· Sample Property Group</span></div>
+<div class="cptop"><div style="display:flex;align-items:center;gap:10px;font-weight:700"><span class="mark" style="width:28px;height:28px"><svg width="16" height="16" viewBox="0 0 24 24" fill="#d8352a" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.8 4.5 6.5 4.5c2 0 3.7 1.1 5.5 3.2 1.8-2.1 3.5-3.2 5.5-3.2 3.7 0 5.6 3.9 4.1 7.3C19.5 16.4 12 21 12 21z"/></svg></span>AEDS Customer Portal<span style="font-weight:400;color:#b8d0f0">· Sample Property Group</span></div>
 <nav aria-label="Portal"><a class="" href="CM-Home.dc.html">Home</a><a class="" href="CM-Jobs.dc.html">Jobs</a><a class="" href="CM-Sites.dc.html">My Sites</a><a class="on" href="CM-Reports.dc.html">Reports</a></nav>
-<div style="display:flex;align-items:center;gap:12px;font-size:13px"><span>{{me.n}}<span style="display:block;color:#b8d0f0;font-size:12px">{{me.r}}</span></span><a class="so dk" href="CM-Login.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20H6a2 2 0 01-2-2V6a2 2 0 012-2h3M16 17l5-5-5-5M21 12H9"/></svg>Sign Out</a></div></div>
+<div style="display:flex;align-items:center;gap:12px;font-size:13px"><span>{{me.n}}<span style="display:block;color:#b8d0f0;font-size:12px">{{me.r}}</span></span><a class="sgo dk" href="CM-Login.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20H6a2 2 0 01-2-2V6a2 2 0 012-2h3M16 17l5-5-5-5M21 12H9"/></svg>Sign Out</a></div></div>
 <div class="pmain">
 <div class="ph"><div><div class="h1">Certificates and Reports</div><div class="sub">{{scope}}</div></div></div>
 <div class="card mb"><div class="ch">Compliance Certificates</div><div class="tw"><table class="tbl"><thead><tr><th>Site</th><th class="r">AEDs</th><th>Compliance</th><th>Last inspection</th><th></th></tr></thead><tbody>
@@ -26,7 +26,7 @@
 </tbody></table></div><p class="hint" style="margin-top:10px">Reports show results, parts replaced and photos. AEDS internal notes, SIM details and cabinet codes are left out.</p></div>
 
 </div>
-<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>View as</span><span class="rsw"><template data-sc="for" list="{{roles}}" as="r" hint-placeholder-count="2"><button class="{{r.cls}}" onClick="{{r.pick}}">{{r.label}}</button></template></span><span class="sep"></span><a href="R-Roles.dc.html">Switch role</a></div>
+<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>View as</span><span class="rsw"><template data-sc="for" list="{{roles}}" as="r" hint-placeholder-count="2"><button class="{{r.cls}}" onClick="{{r.pick}}">{{r.label}}</button></template></span><span class="dsep"></span><a href="R-Roles.dc.html">Switch role</a></div>
 <template data-sc="if" value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="toast">{{toast}}<button class="btnl" style="color:#9cc2ff" onClick="{{hideToast}}">Dismiss</button></div></template>
 </div>
 </template>

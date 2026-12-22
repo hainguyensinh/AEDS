@@ -26,7 +26,7 @@
 <div class="r"><div class="big" style="max-width:420px">Every defibrillator, every site, always ready.</div><p style="margin-top:16px;color:#b8d0f0;max-width:420px">One register for customers, sites, assets and the dates that keep them compliant.</p></div>
 <template data-sc="if" value="{{d_forgot}}" hint-placeholder-val="{{ false }}"><div class="ovl"><div class="dlg mdl"><div class="mh">Reset Your Password<button class="xb" onClick="{{closeDlg}}" aria-label="Close">×</button></div><div class="mb"><div class="f"><label for="fp1">Work Email</label><input id="fp1" class="fi" value="sample.admin@aeds.example" placeholder=""></div><p class="hint">We email a reset link if an account exists. The link expires in 30 minutes.</p></div><div class="mf"><button class="btn sec" onClick="{{closeDlg}}">Cancel</button><button class="btn" onClick="{{ok_forgot}}">Send Reset Link</button></div></div></div></template>
 <template data-sc="if" value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div class="toast">{{toast}}<button onClick="{{hideToast}}">Dismiss</button></div></template>
-<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>Staff sign-in</span><span class="sep"></span><a href="R-Roles.dc.html">Switch role</a></div>
+<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>Staff sign-in</span><span class="dsep"></span><a href="R-Roles.dc.html">Switch role</a></div>
 </div>
 </template>
 <div id="dc-root"></div>

@@ -39,7 +39,7 @@
 
 </div>
 <nav class="prn" aria-label="Main"><a class="" href="M-Home.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></svg>Home</a><a class="" href="M-Jobs.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 4V2.5h6V4M8 10h8M8 14h8M8 18h5"/></svg>My Jobs</a><a class="on" href="M-Scan.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M7 12h10"/></svg>Scan</a></nav>
-<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>Technician · Sample Technician</span><span class="sep"></span><a href="R-Roles.dc.html">Switch role</a></div>
+<div class="devbar" aria-label="Prototype controls, not part of the app"><span class="dv">DEV</span><span>Technician · Sample Technician</span><span class="dsep"></span><a href="R-Roles.dc.html">Switch role</a></div>
 </div>
 </template>
 <div id="dc-root"></div>
@@ -53,7 +53,7 @@ constructor(p) { super(p); this.state = { r: 'action', off: false, err: false, s
 renderVals() {
 const s = this.state;
 const R = [['pass', 'Pass', 'Every check passed. No further work.'], ['failed', 'Failed inspection', 'The AED is not ready for use. AEDS is alerted.'], ['action', 'Further action needed', 'Usable, but something needs follow-up.']];
-const opts = R.map(([k, l, h]) => ({ label: l, hint: h, cls: 'opt' + (s.r === k ? ' on' : ''), pick: () => this.setState({ r: k }) }));
+const opts = R.map(([k, l, h]) => ({ label: l, hint: h, cls: 'ropt' + (s.r === k ? ' on' : ''), pick: () => this.setState({ r: k }) }));
 return {
 opts, editing: !s.saved, saved: s.saved, err: s.err,
 noteReq: s.r === 'pass' ? '(optional)' : '(required)',
